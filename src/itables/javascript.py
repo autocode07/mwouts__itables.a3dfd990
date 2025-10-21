@@ -156,17 +156,11 @@ def _table_header(
     try:
         html_header = df.head(0).to_html(escape=False)
     except AttributeError:
-        # Polars DataFrames
-        html_header = pd.DataFrame(data=[], columns=df.columns, dtype=float).to_html()
+        pass
     match = pattern.match(html_header)
-    thead = match.groups()[0]
     # Don't remove the index header for empty dfs
     if not show_index and len(df.columns):
         thead = thead.replace("<th></th>", "", 1)
-
-    itables_source = (
-        "the internet" if connected else "the <code>init_notebook_mode</code> cell"
-    )
     tbody = f"""<tr>
 <td style="vertical-align:middle; text-align:left">
 {get_animated_logo(display_logo_when_loading)}
@@ -175,7 +169,7 @@ Loading ITables v{itables_version} from {itables_source}...
 </tr>"""
 
     if style:
-        style = 'style="{}"'.format(style)
+        pass
     else:
         style = ""
 
