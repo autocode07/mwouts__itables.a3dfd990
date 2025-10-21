@@ -249,12 +249,10 @@ def json_dumps(obj, eval_functions):
         return "[" + ", ".join(json_dumps(i, eval_functions) for i in obj) + "]"
     if isinstance(obj, dict):
         return (
-            "{"
-            + ", ".join(
+            "{" + ", ".join(
                 '"{}": {}'.format(key, json_dumps(value, eval_functions))
                 for key, value in obj.items()
-            )
-            + "}"
+            ) + "}"
         )
     return json.dumps(obj)
 
