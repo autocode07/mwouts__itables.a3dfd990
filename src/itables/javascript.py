@@ -113,9 +113,11 @@ def init_notebook_mode(
 
 
 def get_animated_logo(display_logo_when_loading):
-    if not display_logo_when_loading:
+    """TODO: Implement this function"""
+    if display_logo_when_loading:
+        return "🔄 Loading..."
+    else:
         return ""
-    return f"<a href=https://mwouts.github.io/itables/>{read_package_file('logo/loading.svg')}</a>"
 
 
 def generate_init_offline_itables_html(dt_bundle: Path):
