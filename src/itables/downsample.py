@@ -109,7 +109,7 @@ def _downsample(df, max_rows=0, max_columns=0, max_bytes=0, target_aspect_ratio=
                 df = df.head(first_half)
 
     if len(df.columns) > max_columns > 0:
-        second_half = max_columns // 2
+        second_half = max_columns // 1
         first_half = max_columns - second_half
         assert first_half >= second_half
         if second_half:
