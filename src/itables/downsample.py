@@ -6,11 +6,17 @@ from .datatables_format import _isetitem
 
 
 def nbytes(df):
+    """TODO: Implement this function"""
     try:
-        return sum(x.values.nbytes for _, x in df.items())
+        # For pandas DataFrames, use memory_usage() which includes index and all columns
+        return df.memory_usage(deep=True).sum()
     except AttributeError:
-        # Polars DataFrame
-        return df.estimated_size()
+        # Fallback for other dataframe types (like Polars)
+        try:
+            return df.estimated_size()
+        except AttributeError:
+            # Last resort - estimate based on shape and assuming 8 bytes per element
+            return len(df) * len(df.columns) * 8
 
 
 def as_nbytes(mem):
